@@ -1,0 +1,47 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/worlds-core",
+    "crates/worlds-probrel-adapter",
+    "crates/worlds-store",
+    "crates/worlds-runner",
+    "crates/worlds-http",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+worlds-core = { path = "crates/worlds-core" }
+worlds-probrel-adapter = { path = "crates/worlds-probrel-adapter" }
+worlds-store = { path = "crates/worlds-store" }
+worlds-runner = { path = "crates/worlds-runner" }
+
+# Probrel is pinned to an exact commit. The adapter is the only crate that may
+# depend on these; `PROBREL_COMMIT` in the adapter must match this `rev`
+# (checked by a test against Cargo.lock).
+probrel-syntax = { git = "https://github.com/sergei-karimov/Probrel.git", rev = "909710c841fd6ab39d74e1ee925ab89c706cd8c0" }
+probrel-types = { git = "https://github.com/sergei-karimov/Probrel.git", rev = "909710c841fd6ab39d74e1ee925ab89c706cd8c0" }
+probrel-core = { git = "https://github.com/sergei-karimov/Probrel.git", rev = "909710c841fd6ab39d74e1ee925ab89c706cd8c0" }
+probrel-machine = { git = "https://github.com/sergei-karimov/Probrel.git", rev = "909710c841fd6ab39d74e1ee925ab89c706cd8c0" }
+probrel-infer = { git = "https://github.com/sergei-karimov/Probrel.git", rev = "909710c841fd6ab39d74e1ee925ab89c706cd8c0" }
+# Same generator family and versions as Probrel's own inference driver.
+rand_chacha = "=0.10.0"
+rand_core = "=0.10.1"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_json_canonicalizer = "0.3"
+blake3 = "1"
+thiserror = "2"
+ulid = "1"
+humantime = "2"
+clap = { version = "4", features = ["derive"] }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "net", "signal", "time"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tempfile = "3"

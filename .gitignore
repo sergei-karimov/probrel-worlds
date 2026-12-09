@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Probrel Worlds Studio ---
+# Rust build output
+/target/
+# Studio dependencies and build output
+node_modules/
+apps/studio/dist/
+# Local workspaces with run results
+/worlds-workspace/
+*.worlds-workspace/
+# Local dependency overrides (e.g. a [patch] pointing Probrel at a local checkout)
+/.cargo/config.toml
+/.cargo/config
+# Secrets
+.env.*
+*.pem
+*.key

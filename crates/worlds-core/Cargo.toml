@@ -1,0 +1,14 @@
+[package]
+name = "worlds-core"
+description = "Pure Worlds types: packs, worlds, interventions, canonical JSON, hashes, seed policy, ABI checks. No IO, no Probrel."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_json_canonicalizer.workspace = true
+blake3.workspace = true
+thiserror.workspace = true
