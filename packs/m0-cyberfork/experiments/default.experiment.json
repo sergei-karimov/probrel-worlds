@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1",
+  "id": "m0-cyberfork-default",
+  "title": "Base world, forward trajectories",
+  "pack": {
+    "id": "m0-cyberfork",
+    "version": "0.1.0-m0"
+  },
+  "baseWorldId": "base",
+  "worldIds": ["base"],
+  "horizonTicks": 12,
+  "noise": {
+    "mode": "empty",
+    "namespace": "m0-cyberfork-default-0001"
+  },
+  "execution": {
+    "trajectories": 200,
+    "maxTrajectories": 5000,
+    "maxFuelPerTrajectory": 10000000,
+    "maxEventsPerTrajectory": 5000
+  },
+  "metricIds": ["annual_loss", "incident_count"]
+}

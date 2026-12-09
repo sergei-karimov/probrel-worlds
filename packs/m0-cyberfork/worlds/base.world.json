@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0.1",
+  "id": "base",
+  "packId": "m0-cyberfork",
+  "packVersion": "0.1.0-m0",
+  "parentId": null,
+  "title": "Example company (values of cyber_loss.probrel)",
+  "input": {
+    "company": {
+      "country": "EE",
+      "industry": 6201,
+      "revenue": 25.0,
+      "employees": 180,
+      "personal_records": 12000,
+      "protection_score": 0.7
+    },
+    "coefficients": {
+      "intercept": 0.2,
+      "revenue": 0.03,
+      "records": 0.00001,
+      "protection": -0.4
+    }
+  },
+  "observations": [],
+  "interventions": []
+}
