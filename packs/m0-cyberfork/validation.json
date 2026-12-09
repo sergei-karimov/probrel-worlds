@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "0.1",
+  "status": "synthetic",
+  "summary": "Coefficients, rates and severities come unchanged from Probrel's illustrative cyber_loss example. They are not calibrated to any data; the incident month is an added uniform assumption. Results show the behaviour of the model, not real-world losses."
+}

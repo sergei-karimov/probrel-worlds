@@ -1,0 +1,11 @@
+// Test fixture: never terminates, so the fuel budget must stop it.
+record Input { n: Int }
+record Ctx { sample_index: Int, horizon_ticks: Int }
+record SimulationResult { metrics: List<(String, Float)>, events: List<(Int, String, String, Float)> }
+
+fn spin(n: Int) -> Int { spin(n + 1) }
+
+model simulate(input: Input, context: Ctx) -> SimulationResult {
+    let k = spin(input.n)
+    SimulationResult { metrics: [("x", to_float(k))], events: [] }
+}

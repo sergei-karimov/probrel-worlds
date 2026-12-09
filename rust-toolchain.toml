@@ -1,0 +1,6 @@
+# Same exact toolchain as the pinned Probrel commit: Probrel guarantees bitwise
+# identical `Float` results only on this version.
+[toolchain]
+channel = "1.97.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

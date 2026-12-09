@@ -1,0 +1,11 @@
+// Test-only fixture pack: trajectories whose sampleIndex % 3 == 1 fail with a
+// real Probrel runtime error (Gamma with a negative shape, P0506).
+record Input { scale: Float }
+record Ctx { sample_index: Int, horizon_ticks: Int }
+record SimulationResult { metrics: List<(String, Float)>, events: List<(Int, String, String, Float)> }
+
+model simulate(input: Input, context: Ctx) -> SimulationResult {
+    let shape = if context.sample_index % 3 == 1 { -1.0 } else { 2.0 }
+    let x = sample(Gamma(shape, 1.0)) * input.scale
+    SimulationResult { metrics: [("x", x)], events: [(0, "draw", "", x)] }
+}

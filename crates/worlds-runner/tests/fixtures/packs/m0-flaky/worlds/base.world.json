@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "0.1", "id": "base", "packId": "m0-flaky", "packVersion": "0.0.1",
+  "parentId": null, "title": "Base", "input": { "scale": 1.0 },
+  "observations": [], "interventions": []
+}

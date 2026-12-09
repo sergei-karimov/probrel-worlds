@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1",
+  "id": "m0-cyberfork",
+  "version": "0.1.0-m0",
+  "title": "M0 CyberFork",
+  "description": "Technical M0 pack: annual cyber loss of one company from Probrel's cyber_loss example, one editable control parameter. Synthetic, not calibrated.",
+  "model": {
+    "file": "model.probrel",
+    "entrypoint": "simulate",
+    "abiVersion": "0.1-m0"
+  },
+  "baseWorld": "worlds/base.world.json",
+  "defaultExperiment": "experiments/default.experiment.json",
+  "validation": "validation.json",
+  "time": {
+    "tickLabel": "month",
+    "horizonTicks": 12
+  },
+  "parameters": [
+    {
+      "path": "/company/protection_score",
+      "label": "Protection score",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "score 0..1",
+      "group": "Decision",
+      "description": "Enters the log incident rate with coefficient `protection` (-0.4 in the base world): higher protection lowers the expected incident count."
+    }
+  ],
+  "metrics": [
+    {
+      "id": "annual_loss",
+      "label": "Annual loss",
+      "aggregation": "distribution",
+      "unit": "model loss units",
+      "direction": "lower_is_better"
+    },
+    {
+      "id": "incident_count",
+      "label": "Incidents in the year",
+      "aggregation": "distribution",
+      "unit": "incidents",
+      "direction": "lower_is_better"
+    }
+  ],
+  "events": [
+    { "kind": "incident.confidentiality", "label": "Confidentiality incident", "valueUnit": "model loss units" },
+    { "kind": "incident.integrity", "label": "Integrity incident", "valueUnit": "model loss units" },
+    { "kind": "incident.availability", "label": "Availability incident", "valueUnit": "model loss units" }
+  ],
+  "presentation": {
+    "primaryMetric": "annual_loss"
+  }
+}

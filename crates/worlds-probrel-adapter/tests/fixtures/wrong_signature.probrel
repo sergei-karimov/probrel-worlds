@@ -1,0 +1,7 @@
+// Test fixture: entrypoint does not return a SimulationResult record.
+record Input { a: Float }
+record Ctx { sample_index: Int, horizon_ticks: Int }
+
+model simulate(input: Input, context: Ctx) -> Float {
+    sample(Normal(input.a, 1.0))
+}

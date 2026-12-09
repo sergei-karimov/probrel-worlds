@@ -1,0 +1,108 @@
+// M0 CyberFork: the `annual_loss` model of Probrel's examples/cyber_loss.probrel
+// (commit 909710c841fd6ab39d74e1ee925ab89c706cd8c0), wrapped for Worlds ABI 0.1-m0.
+//
+// Kept from cyber_loss: the records Company and Coefficients, `frequency`,
+// `country_multiplier`, `industry_multiplier`, `severity_rate`, the shared
+// "bad year" factor Gamma(4.0, 4.0), the Poisson incident counts per channel
+// (confidentiality, integrity, availability; rates c, 0.7c, 1.3c) and the Gamma
+// severities with the same shapes and base rates.
+//
+// Added for the ABI (documented in README.md):
+// - every incident becomes an event (tick, kind, "company", loss);
+// - each incident gets a month tick drawn uniformly from 0..horizon_ticks-1.
+//   The original model has no timing; the month does not change any loss.
+// - metrics: annual_loss (sum of incident losses) and incident_count.
+// Severities are drawn per incident in channel order, so the loss distribution
+// equals that of cyber_loss `annual_loss`; the random stream differs because of
+// the added month draws.
+
+record Company {
+    country: String,
+    industry: Int,
+    revenue: Float,
+    employees: Int,
+    personal_records: Int,
+    protection_score: Float
+}
+
+record Coefficients {
+    intercept: Float,
+    revenue: Float,
+    records: Float,
+    protection: Float
+}
+
+record World {
+    company: Company,
+    coefficients: Coefficients
+}
+
+record ExecutionContext {
+    sample_index: Int,
+    horizon_ticks: Int
+}
+
+record SimulationResult {
+    metrics: List<(String, Float)>,
+    events: List<(Int, String, String, Float)>
+}
+
+fn frequency(company: Company, coefficients: Coefficients) -> Float {
+    coefficients.intercept + coefficients.revenue * company.revenue + coefficients.records * to_float(company.personal_records) + coefficients.protection * company.protection_score + log(country_multiplier(company.country)) + log(industry_multiplier(company.industry))
+}
+
+fn country_multiplier(country: String) -> Float {
+    if country == "EE" { 1.0 } else { 1.2 }
+}
+
+fn industry_multiplier(industry: Int) -> Float {
+    if industry == 6201 { 1.0 } else { 1.1 }
+}
+
+fn severity_rate(company: Company, base_rate: Float) -> Float {
+    base_rate / (1.0 + company.revenue * 0.01 + to_float(company.employees) * 0.001)
+}
+
+// Appends `remaining` incidents of one channel to `acc`.
+model incidents(kind: String, remaining: Int, shape: Float, rate: Float, horizon: Int, acc: List<(Int, String, String, Float)>) -> List<(Int, String, String, Float)> {
+    if remaining == 0 {
+        acc
+    } else {
+        let loss = sample(Gamma(shape, rate))
+        let month = sample(UniformInt(0, horizon - 1))
+        incidents(kind, remaining - 1, shape, rate, horizon, append(acc, (month, kind, "company", loss)))
+    }
+}
+
+fn total_loss(events: List<(Int, String, String, Float)>, acc: Float) -> Float {
+    if is_empty(events) {
+        acc
+    } else {
+        match head(events) {
+            (_, _, _, loss) => total_loss(tail(events), acc + loss)
+        }
+    }
+}
+
+model simulate(world: World, context: ExecutionContext) -> SimulationResult {
+    let company = world.company
+    let coefficients = world.coefficients
+    let horizon = context.horizon_ticks
+    let bad_year = sample(Gamma(4.0, 4.0))
+    let c_rate = exp(frequency(company, coefficients))
+    let i_rate = c_rate * 0.7
+    let a_rate = c_rate * 1.3
+    let c_count = sample(Poisson(bad_year * c_rate))
+    let i_count = sample(Poisson(bad_year * i_rate))
+    let a_count = sample(Poisson(bad_year * a_rate))
+    let c_events = incidents("incident.confidentiality", c_count, 2.0, severity_rate(company, 0.001), horizon, [])
+    let ci_events = incidents("incident.integrity", i_count, 2.5, severity_rate(company, 0.0014285714285714286), horizon, c_events)
+    let events = incidents("incident.availability", a_count, 1.8, severity_rate(company, 0.002), horizon, ci_events)
+    SimulationResult {
+        metrics: [
+            ("annual_loss", total_loss(events, 0.0)),
+            ("incident_count", to_float(c_count + i_count + a_count))
+        ],
+        events: events
+    }
+}

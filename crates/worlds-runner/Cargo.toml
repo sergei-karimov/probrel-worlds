@@ -1,0 +1,19 @@
+[package]
+name = "worlds-runner"
+description = "Plans and executes M0 runs: N real trajectories through the adapter, counters, progress events, storage."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+worlds-core.workspace = true
+worlds-probrel-adapter.workspace = true
+worlds-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+humantime.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+ulid.workspace = true
