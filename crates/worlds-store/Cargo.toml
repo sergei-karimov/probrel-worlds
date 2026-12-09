@@ -1,0 +1,15 @@
+[package]
+name = "worlds-store"
+description = "Workspace file access for Probrel Worlds: loading packs and immutable run directories with integrity checks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+worlds-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

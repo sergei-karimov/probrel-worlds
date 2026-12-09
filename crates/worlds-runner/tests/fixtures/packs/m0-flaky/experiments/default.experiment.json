@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "0.1", "id": "m0-flaky-default", "title": "Default",
+  "pack": { "id": "m0-flaky", "version": "0.0.1" },
+  "baseWorldId": "base", "worldIds": ["base"], "horizonTicks": 1,
+  "noise": { "mode": "empty", "namespace": "flaky-ns" },
+  "execution": { "trajectories": 6, "maxTrajectories": 100, "maxFuelPerTrajectory": 100000, "maxEventsPerTrajectory": 10 },
+  "metricIds": ["x"]
+}

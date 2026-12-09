@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1",
+  "id": "m0-flaky",
+  "version": "0.0.1",
+  "title": "Flaky fixture",
+  "description": "Test fixture: some trajectories fail.",
+  "model": { "file": "model.probrel", "entrypoint": "simulate", "abiVersion": "0.1-m0" },
+  "baseWorld": "worlds/base.world.json",
+  "defaultExperiment": "experiments/default.experiment.json",
+  "validation": "validation.json",
+  "time": { "tickLabel": "step", "horizonTicks": 1 },
+  "parameters": [
+    { "path": "/scale", "label": "Scale", "type": "number", "minimum": 0.0, "maximum": 10.0, "unit": "x" }
+  ],
+  "metrics": [
+    { "id": "x", "label": "X", "aggregation": "distribution", "unit": "x", "direction": "neutral" }
+  ],
+  "events": [ { "kind": "draw", "label": "Draw", "valueUnit": "x" } ],
+  "presentation": { "primaryMetric": "x" }
+}
