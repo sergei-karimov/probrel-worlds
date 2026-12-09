@@ -1,0 +1,20 @@
+[package]
+name = "worlds-probrel-adapter"
+description = "The only crate of Probrel Worlds that knows Probrel types: compiles a model, runs one trajectory, decodes SimulationResult."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+worlds-core.workspace = true
+probrel-syntax.workspace = true
+probrel-types.workspace = true
+probrel-core.workspace = true
+probrel-machine.workspace = true
+probrel-infer.workspace = true
+rand_chacha.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

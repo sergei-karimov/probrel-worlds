@@ -1,0 +1,10 @@
+// Test fixture: a Gamma with a non-positive shape is a Probrel runtime error
+// (P0506). `shape` comes from the input, so a test chooses whether it fails.
+record Input { shape: Float }
+record Ctx { horizon_ticks: Int, sample_index: Int }
+record SimulationResult { events: List<(Int, String, String, Float)>, metrics: List<(String, Float)> }
+
+model simulate(input: Input, context: Ctx) -> SimulationResult {
+    let x = sample(Gamma(input.shape, 1.0))
+    SimulationResult { metrics: [("x", x)], events: [] }
+}
